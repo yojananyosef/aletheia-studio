@@ -13,8 +13,8 @@
 
 importScripts('sw-manifest.js');
 
-const SHELL_CACHE = 'aletheia-shell-v2';
-const MODS_CACHE = 'aletheia-mods-v1';
+const SHELL_CACHE = 'aletheia-studio-shell-v1';
+const MODS_CACHE = 'aletheia-studio-mods-v1';
 const MODS_PATH = '/aletheia-mods/';
 const SHELL_ASSETS = self.ALETHEIA_SHELL_ASSETS || [];
 
@@ -49,7 +49,13 @@ self.addEventListener('activate', (event) => {
       names
         // Al cambiar la versión del worker se renueva el shell completo. El
         // catálogo se conserva: sus URLs ya llevan la versión de mods.json.
-        .filter((name) => name.startsWith('aletheia-') && name !== MODS_CACHE)
+        .filter(
+          (name) =>
+            (name.startsWith('aletheia-studio-') ||
+              name.startsWith('aletheia-shell-')) &&
+            name !== SHELL_CACHE &&
+            name !== MODS_CACHE,
+        )
         .map((name) => caches.delete(name)),
     );
     await self.clients.claim();
